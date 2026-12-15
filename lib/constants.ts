@@ -1,10 +1,17 @@
-export const SITE = {
+﻿export const SITE = {
   name: "CS2 HUB",
   shortName: "CS2 HUB",
   tagline: "Everything Counter-Strike in One Place.",
   description:
     "A premium, data-driven Counter-Strike 2 esports platform. Live scores, matches, tournaments, teams, players, rankings and news — in one place.",
-  url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ??
+    process.env.APP_URL?.replace(/\/$/, "") ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000"),
   locale: "en_US",
   twitter: "@cs2hub",
   themeColor: "#0B0E13",
