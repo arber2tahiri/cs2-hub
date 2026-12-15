@@ -1,0 +1,59 @@
+export const SITE = {
+  name: "CS2 HUB",
+  shortName: "CS2 HUB",
+  tagline: "Everything Counter-Strike in One Place.",
+  description:
+    "A premium, data-driven Counter-Strike 2 esports platform. Live scores, matches, tournaments, teams, players, rankings and news — in one place.",
+  url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  locale: "en_US",
+  twitter: "@cs2hub",
+  themeColor: "#0B0E13",
+  accentColor: "#F0B90B",
+} as const;
+
+export const NAV_ITEMS = [
+  { href: "/", label: "Home", exact: true },
+  { href: "/matches", label: "Matches" },
+  { href: "/calendar", label: "Calendar" },
+  { href: "/tournaments", label: "Tournaments" },
+  { href: "/teams", label: "Teams" },
+  { href: "/players", label: "Players" },
+  { href: "/rankings", label: "Rankings" },
+  { href: "/news", label: "News" },
+  { href: "/favorites", label: "My Favorites" },
+] as const;
+
+export const MATCH_STATUS = {
+  live: { label: "Live", tone: "live" },
+  upcoming: { label: "Upcoming", tone: "accent" },
+  completed: { label: "Completed", tone: "muted" },
+  pending: { label: "Pending", tone: "muted" },
+  canceled: { label: "Canceled", tone: "danger" },
+  postponed: { label: "Postponed", tone: "warning" },
+} as const;
+
+export const NEWS_CATEGORIES = [
+  { value: "latest", label: "Latest News" },
+  { value: "transfers", label: "Transfers" },
+  { value: "tournament", label: "Tournament News" },
+  { value: "team", label: "Team News" },
+  { value: "player", label: "Player News" },
+  { value: "major", label: "Major Events" },
+] as const;
+
+export const CS2_MAPS = ["Ancient", "Anubis", "Dust2", "Inferno", "Mirage", "Nuke", "Train", "Overpass", "Cache"] as const;
+
+export const ATTRIBUTION = {
+  liquipedia: {
+    name: "Liquipedia",
+    url: "https://liquipedia.net/counterstrike",
+    license: "CC-BY-SA 3.0",
+  },
+  valve: {
+    name: "Valve Regional Standings",
+    url: "https://liquipedia.net/counterstrike/Valve_Regional_Standings",
+  },
+  pandascore: { name: "PandaScore", url: "https://pandascore.co" },
+} as const;
+
+export const PAGE_SIZE = 24;

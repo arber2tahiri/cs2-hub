@@ -1,0 +1,141 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --header-height: 64px;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased;
+    background-image: radial-gradient(
+        70% 40% at 50% -10%,
+        rgba(240, 185, 11, 0.08) 0%,
+        rgba(240, 185, 11, 0) 70%
+      ),
+      linear-gradient(rgba(37, 44, 55, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 44, 55, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 64px 64px, 64px 64px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(240, 185, 11, 0.28);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0e13;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a313d;
+    border-radius: 999px;
+    border: 2px solid #0b0e13;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a4352;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f0b90b;
+    outline-offset: 2px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-xl border border-line/80 bg-card/80 shadow-card backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply transition-colors duration-200 hover:border-accent/40 hover:bg-elevated/80;
+  }
+
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-muted;
+  }
+
+  .headline {
+    @apply font-display text-3xl font-bold uppercase tracking-wide sm:text-4xl;
+  }
+
+  .section-title {
+    @apply font-display text-xl font-semibold uppercase tracking-wide sm:text-2xl;
+  }
+
+  .link-accent {
+    @apply text-accent transition-colors hover:text-accent-hover;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-md bg-elevated;
+  }
+
+  .prose-cs2 {
+    @apply text-[15px] leading-relaxed text-ink/80;
+  }
+  .prose-cs2 p {
+    @apply mb-4;
+  }
+  .prose-cs2 a {
+    @apply text-accent underline-offset-2 hover:underline;
+  }
+  .prose-cs2 h2 {
+    @apply mb-3 mt-8 font-display text-xl font-semibold uppercase tracking-wide text-ink;
+  }
+  .prose-cs2 h3 {
+    @apply mb-2 mt-6 text-lg font-semibold text-ink;
+  }
+  .prose-cs2 ul {
+    @apply mb-4 list-disc space-y-1 pl-5;
+  }
+  .prose-cs2 blockquote {
+    @apply my-4 border-l-2 border-accent pl-4 italic text-muted;
+  }
+  .prose-cs2 img {
+    @apply my-4 rounded-lg border border-line;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .clip-corner {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  }
+}
