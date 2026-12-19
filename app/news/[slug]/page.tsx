@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { EntityImage, PlayerAvatar } from "@/components/ui/entity-image";
 import { getNewsBySlug } from "@/lib/queries";
+import { newsCategoryLabel } from "@/lib/constants";
 import { formatDateTime, formatRelative } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -53,7 +54,7 @@ export default async function NewsArticlePage({ params }: Props) {
 
       <article className="mx-auto max-w-4xl">
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <Badge tone="accent">{article.category === "latest" ? "News" : article.category}</Badge>
+          <Badge tone="accent">{newsCategoryLabel(article.category)}</Badge>
           <Badge tone="muted">{article.source}</Badge>
         </div>
 

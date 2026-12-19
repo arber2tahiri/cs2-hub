@@ -48,7 +48,7 @@ export function HeaderAuth() {
 
   return (
     <div className="ml-auto flex shrink-0 items-center gap-1.5">
-      <SearchDialog triggerClassName="h-9 justify-center px-2.5 2xl:w-56 2xl:justify-start" />
+      <SearchDialog triggerClassName="h-9 justify-center px-2.5 xl:w-52 xl:justify-start 2xl:w-56" />
       <NotificationBell
         initialItems={session?.notifications ?? []}
         initialUnread={session?.unread ?? 0}

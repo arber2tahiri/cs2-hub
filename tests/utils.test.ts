@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { absoluteUrl, cn, hashString, initials, safeNumber, slugify, truncate } from "@/lib/utils";
+import {
+  absoluteUrl,
+  cn,
+  countryFlag,
+  hashString,
+  initials,
+  safeNumber,
+  slugify,
+  truncate,
+} from "@/lib/utils";
 
 describe("slugify", () => {
   it("creates URL-safe slugs", () => {
@@ -75,5 +84,19 @@ describe("cn", () => {
   it("merges conflicting tailwind classes", () => {
     expect(cn("px-2", "px-4")).toBe("px-4");
     expect(cn("text-sm", false && "hidden", "font-bold")).toBe("text-sm font-bold");
+  });
+});
+
+describe("countryFlag", () => {
+  it("renders ISO alpha-2 codes as emoji flags", () => {
+    expect(countryFlag("se")).toBe("🇸🇪");
+    expect(countryFlag("FR")).toBe("🇫🇷");
+  });
+
+  it("returns null for missing or invalid codes", () => {
+    expect(countryFlag(null)).toBeNull();
+    expect(countryFlag("")).toBeNull();
+    expect(countryFlag("SWE")).toBeNull();
+    expect(countryFlag("12")).toBeNull();
   });
 });

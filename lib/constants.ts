@@ -14,8 +14,8 @@
         : "http://localhost:3000"),
   locale: "en_US",
   twitter: "@cs2hub",
-  themeColor: "#0B0E13",
-  accentColor: "#F0B90B",
+  themeColor: "#090B10",
+  accentColor: "#FF6B35",
 } as const;
 
 export const NAV_ITEMS = [
@@ -40,13 +40,36 @@ export const MATCH_STATUS = {
 } as const;
 
 export const NEWS_CATEGORIES = [
-  { value: "latest", label: "Latest News" },
-  { value: "transfers", label: "Transfers" },
-  { value: "tournament", label: "Tournament News" },
-  { value: "team", label: "Team News" },
-  { value: "player", label: "Player News" },
-  { value: "major", label: "Major Events" },
+  { value: "latest", label: "Latest News", categories: [] },
+  { value: "cs2-updates", label: "CS2 Updates", categories: ["cs2-updates", "update", "patch", "valve"] },
+  { value: "esports", label: "Esports", categories: ["esports", "latest"] },
+  { value: "transfers", label: "Transfers", categories: ["transfers"] },
+  { value: "tournaments", label: "Tournaments", categories: ["tournament", "tournaments", "major"] },
+  { value: "team", label: "Team News", categories: ["team"] },
+  { value: "player", label: "Player News", categories: ["player"] },
+  { value: "skins", label: "Skins and Updates", categories: ["skins", "skin"] },
 ] as const;
+
+const NEWS_CATEGORY_LABELS: Record<string, string> = {
+  latest: "News",
+  esports: "Esports",
+  "cs2-updates": "CS2 Updates",
+  update: "CS2 Updates",
+  patch: "CS2 Updates",
+  valve: "CS2 Updates",
+  transfers: "Transfers",
+  tournament: "Tournaments",
+  tournaments: "Tournaments",
+  major: "Tournaments",
+  team: "Team News",
+  player: "Player News",
+  skins: "Skins and Updates",
+  skin: "Skins and Updates",
+};
+
+export function newsCategoryLabel(category: string): string {
+  return NEWS_CATEGORY_LABELS[category] ?? "News";
+}
 
 export const CS2_MAPS = ["Ancient", "Anubis", "Dust2", "Inferno", "Mirage", "Nuke", "Train", "Overpass", "Cache"] as const;
 

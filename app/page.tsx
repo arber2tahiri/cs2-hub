@@ -7,6 +7,7 @@ import {
   Crosshair,
   Database,
   Radio,
+  Search,
   Swords,
   Trophy,
   Users,
@@ -21,6 +22,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { EntityImage } from "@/components/ui/entity-image";
 import { SectionHeader } from "@/components/ui/section-header";
+import { HeroSearch } from "@/components/search/hero-search";
 import { getHomeData } from "@/lib/queries";
 import { ATTRIBUTION, SITE } from "@/lib/constants";
 import { formatMatchDay, formatRelative } from "@/lib/format";
@@ -53,9 +55,9 @@ export default async function HomePage() {
   return (
     <div className="pb-16">
       {/* â”€â”€ Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <section className="relative overflow-hidden border-b border-line/60">
-        <div className="pointer-events-none absolute inset-0 bg-accent-sheen" aria-hidden />
-        <div className="container-page relative grid gap-10 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-16">
+      <section className="relative overflow-hidden border-b border-line/70 bg-[#0b0e14]">
+        <div className="pointer-events-none absolute inset-0 bg-accent-sheen opacity-70" aria-hidden />
+        <div className="container-page relative grid gap-10 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-20">
           <div className="animate-fade-up">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-muted px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
               <Radio className="h-3 w-3" />
@@ -70,9 +72,30 @@ export default async function HomePage() {
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
               Live scores, fixtures, results, tournaments, world rankings, teams, players and news.
-              Real data from Liquipedia and the Valve Regional Standings â€” never invented.
+              Real data from Liquipedia and the Valve Regional Standings — never invented.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+
+            <div className="mt-7 max-w-xl">
+              <p className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
+                <Search className="h-3 w-3 text-accent" />
+                Quick search
+              </p>
+              <HeroSearch />
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted/80">Trending:</span>
+                {["MOUZ", "donk", "ZywOo", "Major"].map((term) => (
+                  <Link
+                    key={term}
+                    href={`/search?q=${encodeURIComponent(term)}`}
+                    className="rounded-full border border-line/80 bg-surface/40 px-3 py-1 text-[11px] font-medium text-muted transition-colors hover:border-accent/40 hover:bg-accent-muted hover:text-accent"
+                  >
+                    {term}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/matches" className={buttonClasses("primary", "lg")}>
                 <Swords className="h-4 w-4" /> Browse matches
               </Link>

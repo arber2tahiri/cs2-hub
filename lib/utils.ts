@@ -25,6 +25,16 @@ export function initials(name: string): string {
     .join("");
 }
 
+/** Renders an ISO 3166-1 alpha-2 code as an emoji flag, or null when unavailable. */
+export function countryFlag(code?: string | null): string | null {
+  if (!code) return null;
+  const normalized = code.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(normalized)) return null;
+  return String.fromCodePoint(
+    ...[...normalized].map((letter) => 0x1f1e6 + letter.charCodeAt(0) - 65),
+  );
+}
+
 export function safeNumber(value: unknown): number | null {
   if (typeof value === "number" && Number.isFinite(value)) return value;
   if (typeof value === "string" && value.trim() !== "") {

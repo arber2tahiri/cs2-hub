@@ -25,6 +25,8 @@ async function createDatabase(): Promise<AppDb> {
       prepare: false,
       idle_timeout: 20,
       connect_timeout: 15,
+      // INIT_SQL uses IF NOT EXISTS; suppress the expected NOTICE noise.
+      onnotice: () => {},
     });
     const db = drizzlePostgres(client, { schema });
     if (process.env.AUTO_MIGRATE !== "false") {

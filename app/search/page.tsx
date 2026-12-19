@@ -40,7 +40,7 @@ export default async function SearchPage({
             name="q"
             defaultValue={query}
             autoFocus
-            placeholder="Try â€œMOUZâ€, â€œmajorâ€, â€œZywOoâ€ or an event name"
+            placeholder="Search players, teams, tournaments..."
             className="h-11 w-full rounded-lg border border-line bg-bg/60 pl-9 pr-3 text-sm outline-none placeholder:text-muted/70 focus:border-accent/50"
           />
         </div>

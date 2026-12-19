@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <Link href="/" aria-label={`${SITE.name} home`} className={cn("group flex items-center gap-2.5", className)}>
-      <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-accent text-[#0B0E13] shadow-[0_0_26px_rgba(240,185,11,0.35)]">
+      <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-accent text-[#090B10] shadow-[0_0_24px_rgba(255,107,53,0.22)]">
         <Crosshair className="h-5 w-5" strokeWidth={2.4} />
         <span className="absolute inset-0 bg-gradient-to-tr from-black/10 via-transparent to-white/30" />
       </span>

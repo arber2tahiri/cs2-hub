@@ -9,19 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#0B0E13",
-        surface: "#11161E",
-        card: "#151A22",
+        bg: "#090B10",
+        surface: "#0E1219",
+        card: "#121720",
         accent: {
-          DEFAULT: "#F0B90B",
-          hover: "#FFD028",
-          muted: "rgba(240,185,11,0.12)",
+          DEFAULT: "#FF6B35",
+          hover: "#FF8A50",
+          muted: "rgba(255,107,53,0.12)",
+          soft: "rgba(255,107,53,0.06)",
         },
-        ink: "#FFFFFF",
-        muted: "#9299A5",
-        live: "#E64B4B",
-        line: "#252C37",
-        elevated: "#1A2029",
+        ink: "#F7F8FA",
+        muted: "#9AA2AF",
+        live: "#E5484D",
+        line: "#232A35",
+        elevated: "#181E28",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
@@ -29,14 +30,14 @@ const config: Config = {
         mono: ["ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 40px rgba(240,185,11,0.10)",
-        card: "0 10px 30px rgba(0,0,0,0.25)",
+        glow: "0 0 32px rgba(255,107,53,0.10)",
+        card: "0 16px 40px rgba(0,0,0,0.32)",
       },
       backgroundImage: {
         "grid-fade":
-          "linear-gradient(to bottom, rgba(11,14,19,0) 0%, #0B0E13 85%), linear-gradient(rgba(37,44,55,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(37,44,55,0.35) 1px, transparent 1px)",
+          "linear-gradient(to bottom, rgba(9,11,16,0) 0%, #090B10 85%), linear-gradient(rgba(35,42,53,0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(35,42,53,0.28) 1px, transparent 1px)",
         "accent-sheen":
-          "radial-gradient(60% 80% at 50% 0%, rgba(240,185,11,0.14) 0%, rgba(240,185,11,0) 70%)",
+          "radial-gradient(60% 80% at 50% 0%, rgba(255,107,53,0.10) 0%, rgba(255,107,53,0) 70%)",
       },
       backgroundSize: {
         grid: "56px 56px, 56px 56px, auto",

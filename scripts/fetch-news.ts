@@ -25,6 +25,7 @@ const UA =
 const DEFAULT_FEEDS = [
   "https://esportsinsider.com/feed",
   "https://news.google.com/rss/search?q=%22Counter-Strike%22+esports&hl=en-US&gl=US&ceid=US:en",
+  "https://news.google.com/rss/search?q=%22Counter-Strike+2%22+update+Valve&hl=en-US&gl=US&ceid=US:en",
 ];
 
 type NewsItem = {
@@ -89,14 +90,18 @@ function excerptOf(value: string | undefined | null, length = 260): string | nul
 
 function inferCategory(title: string, description: string): string {
   const text = `${title} ${description}`;
-  if (/\bmajor\b|major championship/i.test(text)) return "major";
+  if (/\b(skin|skins|case|cases|knife|knives|glove|gloves|sticker|stickers|trade[- ]?up|inventory|float|pattern|operation pass)\b/i.test(text))
+    return "skins";
+  if (/patch|update|valve|anti[- ]?cheat|server|netcode|premier|overhaul|release|beta/i.test(text))
+    return "cs2-updates";
+  if (/\bmajor\b|major championship/i.test(text)) return "tournaments";
   if (/transfer|roster|signs?|joins?|leaves?|benched|bench|coach|free agent|departure/i.test(text))
     return "transfers";
   if (/tournament|event|qualifier|bracket|prize pool|lan\b|playoffs|group stage/i.test(text))
-    return "tournament";
+    return "tournaments";
   if (/player|awper|rifler|igl|entry fragger|mvp/i.test(text)) return "player";
   if (/\bteam\b|\borg(?:anisation|anization)?\b|esports club/i.test(text)) return "team";
-  return "latest";
+  return "esports";
 }
 
 function isRelevant(title: string, description: string): boolean {
@@ -244,8 +249,13 @@ async function main() {
   const byUrl = new Map<string, NewsItem>();
   for (const item of [...previous, ...items]) {
     if (!item.url) continue;
+    // Re-classify stored headlines as the category rules evolve.
+    const normalized: NewsItem = {
+      ...item,
+      category: inferCategory(item.title, item.excerpt ?? ""),
+    };
     const existing = byUrl.get(item.url);
-    if (!existing || existing.publishedAt < item.publishedAt) byUrl.set(item.url, item);
+    if (!existing || existing.publishedAt < normalized.publishedAt) byUrl.set(item.url, normalized);
   }
   const sorted = [...byUrl.values()]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))

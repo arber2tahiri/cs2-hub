@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn, initials } from "@/lib/utils";
+import { cn, countryFlag, initials } from "@/lib/utils";
 
 /**
  * Renders a locally cached or provider-supplied image with a graceful
@@ -98,13 +98,16 @@ export function PlayerAvatar({
 
 export function CountryCode({ code, name }: { code?: string | null; name?: string | null }) {
   if (!code && !name) return null;
-  const value = (code ?? "").toUpperCase();
+  const value = (code ?? "").toUpperCase() || name?.slice(0, 2).toUpperCase() || "";
+  const flag = countryFlag(code);
+
   return (
     <span
       title={name ?? value}
-      className="inline-flex h-5 min-w-[26px] items-center justify-center rounded border border-line bg-surface px-1 text-[10px] font-bold tracking-wider text-muted"
+      className="inline-flex h-5 items-center gap-1 rounded border border-line bg-surface px-1.5 text-[10px] font-bold tracking-wider text-muted"
     >
-      {value || name?.slice(0, 2).toUpperCase()}
+      {flag && <span className="text-[13px] leading-none" aria-hidden>{flag}</span>}
+      <span>{value}</span>
     </span>
   );
 }

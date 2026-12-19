@@ -19,19 +19,16 @@
 
   body {
     @apply bg-bg text-ink antialiased;
-    background-image: radial-gradient(
-        70% 40% at 50% -10%,
-        rgba(240, 185, 11, 0.08) 0%,
-        rgba(240, 185, 11, 0) 70%
-      ),
-      linear-gradient(rgba(37, 44, 55, 0.14) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(37, 44, 55, 0.14) 1px, transparent 1px);
-    background-size: 100% 100%, 64px 64px, 64px 64px;
+    background-image:
+      radial-gradient(65% 38% at 50% -12%, rgba(255, 107, 53, 0.075) 0%, rgba(255, 107, 53, 0) 70%),
+      linear-gradient(rgba(35, 42, 53, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(35, 42, 53, 0.1) 1px, transparent 1px);
+    background-size: 100% 100%, 72px 72px, 72px 72px;
     background-attachment: fixed;
   }
 
   ::selection {
-    background: rgba(240, 185, 11, 0.28);
+    background: rgba(255, 107, 53, 0.3);
     color: #fff;
   }
 
@@ -40,19 +37,19 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b0e13;
+    background: #090b10;
   }
   ::-webkit-scrollbar-thumb {
     background: #2a313d;
     border-radius: 999px;
-    border: 2px solid #0b0e13;
+    border: 2px solid #090b10;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #3a4352;
   }
 
   :focus-visible {
-    outline: 2px solid #f0b90b;
+    outline: 2px solid #ff6b35;
     outline-offset: 2px;
   }
 
@@ -72,11 +69,23 @@
   }
 
   .card-hover {
-    @apply transition-colors duration-200 hover:border-accent/40 hover:bg-elevated/80;
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-elevated/90 hover:shadow-card;
+  }
+
+  .panel {
+    @apply rounded-xl border border-line/80 bg-surface/70;
+  }
+
+  .stat-tile {
+    @apply rounded-lg border border-line/80 bg-surface/60 px-3 py-2.5 transition-colors;
   }
 
   .label {
     @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-muted;
+  }
+
+  .section-kicker {
+    @apply text-[10px] font-bold uppercase tracking-[0.2em] text-accent;
   }
 
   .headline {
@@ -137,5 +146,8 @@
   }
   .mask-fade-r {
     mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  }
+  .hairline-accent {
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.45), transparent);
   }
 }

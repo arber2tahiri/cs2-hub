@@ -131,7 +131,7 @@ function Toggle({
         type="checkbox"
         name={name}
         defaultChecked={defaultChecked}
-        className="mt-0.5 h-4 w-4 shrink-0 accent-[#F0B90B]"
+        className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF6B35]"
       />
     </label>
   );

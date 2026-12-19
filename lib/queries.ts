@@ -527,13 +527,37 @@ export async function getPlayers(filters: PlayerFilters = {}) {
   const conditions = [];
   if (filters.search) {
     const q = `%${filters.search.slice(0, 60)}%`;
-    conditions.push(or(ilike(players.nickname, q), ilike(players.fullName, q)));
+    conditions.push(
+      or(
+        ilike(players.nickname, q),
+        ilike(players.fullName, q),
+        ilike(teams.name, q),
+        ilike(teams.tag, q),
+      ),
+    );
   }
-  if (filters.country) conditions.push(eq(players.countryCode, filters.country));
+  if (filters.country) conditions.push(eq(players.countryCode, filters.country.toUpperCase()));
   if (filters.role) conditions.push(ilike(players.role, `%${filters.role}%`));
   const where = conditions.length ? and(...conditions) : undefined;
   const page = Math.max(1, filters.page ?? 1);
   const pageSize = Math.min(60, filters.pageSize ?? 30);
+
+  // Real statistics only exist when a stats provider has been configured.
+  // Missing rows stay null/undefined and are rendered as unavailable in the UI.
+  const aggregates = db
+    .select({
+      playerId: playerMatchStats.playerId,
+      maps: sql<number>`count(distinct coalesce(${playerMatchStats.mapId}::text, ${playerMatchStats.id}::text))::int`,
+      kills: sql<number>`coalesce(sum(${playerMatchStats.kills}), 0)::int`,
+      deaths: sql<number>`coalesce(sum(${playerMatchStats.deaths}), 0)::int`,
+      assists: sql<number>`coalesce(sum(${playerMatchStats.assists}), 0)::int`,
+      avgRating: sql<number | null>`avg(${playerMatchStats.rating2})::float`,
+      avgHs: sql<number | null>`avg(${playerMatchStats.hsPercent})::float`,
+    })
+    .from(playerMatchStats)
+    .groupBy(playerMatchStats.playerId)
+    .as("player_aggregates");
+
   const [items, countRows] = await Promise.all([
     db
       .select({
@@ -549,14 +573,21 @@ export async function getPlayers(filters: PlayerFilters = {}) {
         teamSlug: teams.slug,
         teamLogo: teams.logoUrl,
         teamRank: teams.worldRank,
+        maps: sql<number>`coalesce(${aggregates.maps}, 0)::int`,
+        kills: sql<number>`coalesce(${aggregates.kills}, 0)::int`,
+        deaths: sql<number>`coalesce(${aggregates.deaths}, 0)::int`,
+        assists: sql<number>`coalesce(${aggregates.assists}, 0)::int`,
+        avgRating: aggregates.avgRating,
+        avgHs: aggregates.avgHs,
       })
       .from(players)
       .leftJoin(teams, eq(teams.id, players.teamId))
+      .leftJoin(aggregates, eq(aggregates.playerId, players.id))
       .where(where)
       .orderBy(sql`${teams.worldRank} asc nulls last`, asc(players.nickname))
       .limit(pageSize)
       .offset((page - 1) * pageSize),
-    db.select({ count: sql<number>`count(*)::int` }).from(players).where(where),
+    db.select({ count: sql<number>`count(*)::int` }).from(players).leftJoin(teams, eq(teams.id, players.teamId)).where(where),
   ]);
   const total = Number(countRows[0]?.count ?? 0);
   return { items, total, page, pageCount: Math.max(1, Math.ceil(total / pageSize)) };
@@ -578,6 +609,7 @@ export async function getPlayerBySlug(slug: string) {
       bio: players.bio,
       sourceUrl: players.sourceUrl,
       sourceName: players.sourceName,
+      lastSyncedAt: players.lastSyncedAt,
       teamId: players.teamId,
       teamName: teams.name,
       teamSlug: teams.slug,
@@ -746,10 +778,32 @@ export async function getRankingPreview(limit = 5) {
     .limit(limit);
 }
 
-export async function getNews(filters: { category?: string; page?: number; pageSize?: number } = {}) {
+export async function getNews(
+  filters: {
+    category?: string;
+    categories?: string[];
+    search?: string;
+    page?: number;
+    pageSize?: number;
+  } = {},
+) {
   const db = await getDb();
   const conditions = [];
-  if (filters.category && filters.category !== "latest") conditions.push(eq(newsArticles.category, filters.category));
+  if (filters.categories?.length) {
+    conditions.push(inArray(newsArticles.category, filters.categories));
+  } else if (filters.category && filters.category !== "latest") {
+    conditions.push(eq(newsArticles.category, filters.category));
+  }
+  if (filters.search) {
+    const q = `%${filters.search.slice(0, 80)}%`;
+    conditions.push(
+      or(
+        ilike(newsArticles.title, q),
+        ilike(newsArticles.excerpt, q),
+        ilike(newsArticles.source, q),
+      ),
+    );
+  }
   const where = conditions.length ? and(...conditions) : undefined;
   const page = Math.max(1, filters.page ?? 1);
   const pageSize = Math.min(40, filters.pageSize ?? 18);
@@ -800,6 +854,30 @@ export async function getNewsBySlug(slug: string) {
 export async function getLatestNews(limit = 6) {
   const db = await getDb();
   return db.select().from(newsArticles).orderBy(desc(newsArticles.publishedAt)).limit(limit);
+}
+
+export async function getNewsStats() {
+  const db = await getDb();
+  const [counts, timestamps] = await Promise.all([
+    db
+      .select({
+        total: sql<number>`count(*)::int`,
+        sources: sql<number>`count(distinct ${newsArticles.source})::int`,
+      })
+      .from(newsArticles),
+    db
+      .select({
+        lastPublishedAt: sql<Date | null>`max(${newsArticles.publishedAt})`,
+        lastFetchedAt: sql<Date | null>`max(${newsArticles.fetchedAt})`,
+      })
+      .from(newsArticles),
+  ]);
+  return {
+    total: Number(counts[0]?.total ?? 0),
+    sources: Number(counts[0]?.sources ?? 0),
+    lastPublishedAt: timestamps[0]?.lastPublishedAt ?? null,
+    lastFetchedAt: timestamps[0]?.lastFetchedAt ?? null,
+  };
 }
 
 export async function getDatabaseStats() {
@@ -864,7 +942,15 @@ export async function globalSearch(query: string, limit = 5) {
       })
       .from(players)
       .leftJoin(teams, eq(teams.id, players.teamId))
-      .where(or(ilike(players.nickname, like), ilike(players.fullName, like)))
+      .where(
+        or(
+          ilike(players.nickname, like),
+          ilike(players.fullName, like),
+          ilike(teams.name, like),
+          ilike(teams.tag, like),
+        ),
+      )
+      .orderBy(sql`${teams.worldRank} asc nulls last`, asc(players.nickname))
       .limit(limit),
     db
       .select({ name: tournaments.name, slug: tournaments.slug, logoUrl: tournaments.logoUrl, status: tournaments.status, startDate: tournaments.startDate })
@@ -889,9 +975,16 @@ export async function globalSearch(query: string, limit = 5) {
       .orderBy(desc(matches.startsAt))
       .limit(limit),
     db
-      .select({ title: newsArticles.title, slug: newsArticles.slug, source: newsArticles.source, publishedAt: newsArticles.publishedAt })
+      .select({
+        title: newsArticles.title,
+        slug: newsArticles.slug,
+        source: newsArticles.source,
+        publishedAt: newsArticles.publishedAt,
+        imageUrl: newsArticles.imageUrl,
+      })
       .from(newsArticles)
-      .where(or(ilike(newsArticles.title, like), ilike(newsArticles.excerpt, like)))
+      .where(or(ilike(newsArticles.title, like), ilike(newsArticles.excerpt, like), ilike(newsArticles.source, like)))
+      .orderBy(desc(newsArticles.publishedAt))
       .limit(limit),
   ]);
   return { teams: teamRows, players: playerRows, tournaments: tournamentRows, matches: matchRows, news: newsRows };

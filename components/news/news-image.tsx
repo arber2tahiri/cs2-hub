@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Crosshair } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** External headline image with a branded fallback when the publisher blocks hotlinking. */
+/** External headline image with a clean branded fallback when a publisher blocks hotlinking. */
 export function NewsImage({
   src,
   className,
@@ -19,11 +20,25 @@ export function NewsImage({
     return (
       <div
         className={cn(
-          "flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(240,185,11,0.18),transparent_60%)]",
+          "relative flex h-full w-full items-center justify-center overflow-hidden bg-[#10141b]",
           className,
         )}
       >
-        <span className="font-display text-3xl font-bold uppercase tracking-widest text-line">CS2</span>
+        <span
+          className="absolute inset-0 opacity-50"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(37,44,55,0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(37,44,55,0.45) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+          }}
+          aria-hidden
+        />
+        <span className="relative flex flex-col items-center gap-2 text-center">
+          <Crosshair className="h-6 w-6 text-accent/60" strokeWidth={1.6} />
+          <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-muted/70">
+            Publisher image unavailable
+          </span>
+        </span>
       </div>
     );
   }
@@ -36,7 +51,7 @@ export function NewsImage({
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className={cn("h-full w-full object-cover opacity-85 transition duration-300", className)}
+      className={cn("h-full w-full object-cover transition duration-500", className)}
     />
   );
 }
