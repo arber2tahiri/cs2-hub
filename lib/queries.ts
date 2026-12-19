@@ -547,12 +547,12 @@ export async function getPlayers(filters: PlayerFilters = {}) {
   const aggregates = db
     .select({
       playerId: playerMatchStats.playerId,
-      maps: sql<number>`count(distinct coalesce(${playerMatchStats.mapId}::text, ${playerMatchStats.id}::text))::int`,
-      kills: sql<number>`coalesce(sum(${playerMatchStats.kills}), 0)::int`,
-      deaths: sql<number>`coalesce(sum(${playerMatchStats.deaths}), 0)::int`,
-      assists: sql<number>`coalesce(sum(${playerMatchStats.assists}), 0)::int`,
-      avgRating: sql<number | null>`avg(${playerMatchStats.rating2})::float`,
-      avgHs: sql<number | null>`avg(${playerMatchStats.hsPercent})::float`,
+      maps: sql<number>`count(distinct coalesce(${playerMatchStats.mapId}::text, ${playerMatchStats.id}::text))::int`.as("maps"),
+      kills: sql<number>`coalesce(sum(${playerMatchStats.kills}), 0)::int`.as("kills"),
+      deaths: sql<number>`coalesce(sum(${playerMatchStats.deaths}), 0)::int`.as("deaths"),
+      assists: sql<number>`coalesce(sum(${playerMatchStats.assists}), 0)::int`.as("assists"),
+      avgRating: sql<number | null>`avg(${playerMatchStats.rating2})::float`.as("avg_rating"),
+      avgHs: sql<number | null>`avg(${playerMatchStats.hsPercent})::float`.as("avg_hs"),
     })
     .from(playerMatchStats)
     .groupBy(playerMatchStats.playerId)
